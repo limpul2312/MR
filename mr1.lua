@@ -172,6 +172,8 @@ do
         local paths = {
             "//storage/emulated/0/Android/data/com.tencent.ig/files/UE4Game/ShadowTrackerExtra/ShadowTrackerExtra/Saved/Paks/"
                 .. fileName,
+            "//storage/emulated/0/Android/data/com.tencent.igfit/files/UE4Game/ShadowTrackerExtra/ShadowTrackerExtra/Saved/Paks/"
+                .. fileName,
             "//storage/emulated/0/Android/data/com.vng.pubgmobile/files/UE4Game/ShadowTrackerExtra/ShadowTrackerExtra/Saved/Paks/"
                 .. fileName,
             "//storage/emulated/0/Android/data/com.pubg.krmobile/files/UE4Game/ShadowTrackerExtra/ShadowTrackerExtra/Saved/Paks/"
@@ -2403,6 +2405,7 @@ local createOfflineFeatures = function()
         for _, pkg in ipairs({
             "com.pubg.imobile",
             "com.tencent.ig",
+            "com.tencent.igfit",
             "com.pubg.krmobile",
             "com.vng.pubgmobile",
             "com.rekoo.pubgm",
@@ -12580,6 +12583,8 @@ local createOfflineFeatures = function()
                 local function GetOutfitConfigPaths(fileName)
                     local paths = {
                         "//storage/emulated/0/Android/data/com.tencent.ig/files/UE4Game/ShadowTrackerExtra/ShadowTrackerExtra/Saved/Paks/"
+                            .. fileName,
+                        "//storage/emulated/0/Android/data/com.tencent.igfit/files/UE4Game/ShadowTrackerExtra/ShadowTrackerExtra/Saved/Paks/"
                             .. fileName,
                         "//storage/emulated/0/Android/data/com.vng.pubgmobile/files/UE4Game/ShadowTrackerExtra/ShadowTrackerExtra/Saved/Paks/"
                             .. fileName,
