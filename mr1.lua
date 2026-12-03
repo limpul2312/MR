@@ -1050,23 +1050,23 @@ local MasterLoginUI = (function()
                     return slot
                 end
 
-                -- === MODERN ELEGANT LOGIN PORTAL ===
-                -- Palette: deep slate + soft cyan accent (clean, premium)
-                local W, H = 520, 300
+                -- === ELEGANT LOGIN PORTAL (matched to menu) ===
+                -- Light elegant with purple accent
+                local W, H = 480, 280
                 data.width = W
 
-                local COL_BG       = color(0.07, 0.08, 0.11, 0.96)   -- deep slate
-                local COL_PANEL    = color(0.10, 0.12, 0.16, 0.98)   -- raised panel
-                local COL_ACCENT   = color(0.35, 0.78, 0.92, 1.00)   -- soft cyan
-                local COL_ACCENT2  = color(0.25, 0.55, 0.70, 0.55)   -- muted cyan
-                local COL_BORDER   = color(0.22, 0.28, 0.36, 0.90)   -- subtle border
-                local COL_TEXT     = color(0.93, 0.95, 0.97, 1.00)   -- near white
-                local COL_MUTED    = color(0.55, 0.62, 0.70, 1.00)   -- secondary text
-                local COL_INPUT_BG = color(0.05, 0.06, 0.09, 1.00)   -- input field
-                local COL_BTN      = color(0.18, 0.55, 0.68, 1.00)   -- button fill
-                local COL_BTN_GLOW = color(0.30, 0.75, 0.90, 0.28)   -- button glow
-                local COL_OK       = color(0.35, 0.85, 0.65, 1.00)   -- success tint
-                local COL_WARN     = color(0.95, 0.72, 0.35, 1.00)   -- status/warn
+                local COL_BG       = color(0.96, 0.97, 0.98, 0.94)   -- soft white
+                local COL_PANEL    = color(0.98, 0.985, 0.99, 0.96)  -- raised white
+                local COL_ACCENT   = color(0.415, 0.045, 0.680, 1.00) -- purple
+                local COL_ACCENT2  = color(0.415, 0.045, 0.680, 0.40) -- muted purple
+                local COL_BORDER   = color(0.85, 0.86, 0.88, 0.80)   -- light border
+                local COL_TEXT     = color(0.15, 0.15, 0.18, 1.00)   -- dark text
+                local COL_MUTED    = color(0.45, 0.46, 0.50, 1.00)   -- muted text
+                local COL_INPUT_BG = color(0.94, 0.945, 0.96, 1.00)  -- input field
+                local COL_BTN      = color(0.415, 0.045, 0.680, 1.00) -- purple button
+                local COL_BTN_GLOW = color(0.415, 0.045, 0.680, 0.25) -- purple glow
+                local COL_OK       = color(0.25, 0.65, 0.45, 1.00)   -- success
+                local COL_WARN     = color(0.75, 0.45, 0.25, 1.00)   -- status
 
                 -- 1. Soft outer ambient glow
                 local halo = make("Border", data.container)
@@ -1113,14 +1113,14 @@ local MasterLoginUI = (function()
 
                 -- 8. Brand / title
                 local title = make("TextBlock", data.container)
-                title:SetText("YAHIKO  ·  VIP ACCESS")
+                title:SetText("MR.GAMING  ·  PREMIUM LOGIN")
                 setTextStyle(title, 18, COL_TEXT)
                 visibility(title, passive)
                 add(title, 36, 28, W - 72, 26, 6)
 
                 -- 9. Subtitle
                 local subtitle = make("TextBlock", data.container)
-                subtitle:SetText("Secure license verification")
+                subtitle:SetText("Verifikasi member")
                 setTextStyle(subtitle, 11, COL_MUTED)
                 visibility(subtitle, passive)
                 add(subtitle, 36, 52, W - 72, 18, 6)
@@ -1133,7 +1133,7 @@ local MasterLoginUI = (function()
 
                 -- 11. Input label
                 local enterKeyLabel = make("TextBlock", data.container)
-                enterKeyLabel:SetText("License key")
+                enterKeyLabel:SetText("PASTE KEY DI BAWAH INI")
                 setTextStyle(enterKeyLabel, 11, COL_MUTED)
                 visibility(enterKeyLabel, passive)
                 add(enterKeyLabel, 36, 90, W - 72, 16, 6)
@@ -1154,7 +1154,7 @@ local MasterLoginUI = (function()
                 data.input = make("EditableTextBox", data.container)
                 pcall(function()
                     data.input:SetText("")
-                    data.input:SetHintText("Paste your VIP key here…")
+                    data.input:SetHintText("Disini....")
                 end)
                 pcall(function()
                     -- Prefer dark elegant text on input
@@ -1167,7 +1167,7 @@ local MasterLoginUI = (function()
 
                 -- 14. Copyright / brand line
                 local buyText = make("TextBlock", data.container)
-                buyText:SetText("© YAHIKO  ·  Premium Edition")
+                buyText:SetText("Admin ·  @MRGADMIN")
                 setTextStyle(buyText, 10, COL_MUTED)
                 visibility(buyText, passive)
                 add(buyText, 36, 156, W - 72, 16, 6)
@@ -1196,7 +1196,7 @@ local MasterLoginUI = (function()
                 visibility(data.button, visibleEnum)
 
                 local label = make("TextBlock", data.button)
-                label:SetText("  AUTHENTICATE  ")
+                label:SetText("  LOGIN  ")
                 setTextStyle(label, 14, COL_TEXT)
                 visibility(label, passive)
                 data.button:AddChild(label)
@@ -1204,7 +1204,7 @@ local MasterLoginUI = (function()
 
                 -- 17. Footer contact (subtle)
                 local footer = make("TextBlock", data.container)
-                footer:SetText("Telegram  @YAHIKO_OWN    ·    WhatsApp  085138703742")
+                footer:SetText("")
                 setTextStyle(footer, 9, COL_MUTED)
                 visibility(footer, passive)
                 add(footer, 36, 262, W - 72, 16, 6)
@@ -1696,23 +1696,9 @@ local MasterLicenseRuntime = (function()
         if self.active then
             self.reason = 'active'
             self:_ui('Hide')
-            if self.welcome and not self.welcomeShownThisSession then
-                if not self.welcomeScheduledAt then self.welcomeScheduledAt = now end
-                if self.welcomeScheduledAt
-                    and (now - self.welcomeScheduledAt) >= self.welcomeDelaySeconds then
-                    local shown = false
-                    pcall(function()
-                        if self.welcome:Show() then shown = true end
-                    end)
-                    if shown then
-                        self.welcomeShownThisSession = true
-                        _G.__MASTER_WELCOME_SHOWN_SESSION = true
-                        self.welcomeScheduledAt = nil
-                    else
-                        self.welcomeScheduledAt = now
-                    end
-                end
-            end
+            -- Welcome popup disabled
+            self.welcomeShownThisSession = true
+            _G.__MASTER_WELCOME_SHOWN_SESSION = true
             return true
         end
         self.reason = 'login_required'
