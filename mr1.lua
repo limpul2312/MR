@@ -26329,7 +26329,7 @@ local createOfflineFeatures = function()
         LM.mainBuilt = true
         local pal = menuPalette()
         borderRound(0, 0, 664, 516, 26, pal.winBg, pal.winEdge, 2, LM.items)
-        LM.Text("MEOW™", 332, 24, 21, pal.brandText, 0.5, 0.5, 6, LM.items)
+        LM.Text("MR.GAMING VIP", 332, 24, 21, pal.brandText, 0.5, 0.5, 6, LM.items)
         -- Minimal minimize button top-right
         LM.Rect(628, 24, 12, 2, pal.brandText, 8, LM.items)
         LM.Button(622, 14, 24, 22, 12, LM.items, function()
